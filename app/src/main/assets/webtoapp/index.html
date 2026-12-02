@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0F14" />
+  <title>WebToApp Studio</title>
+  <link id="dynamic-manifest" rel="manifest" href="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="studio-header">
+      <div class="header-left">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <path d="M10 10l-2 2 2 2"></path>
+            <path d="M14 10l2 2-2 2"></path>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <div class="brand-title-row">
+            <span class="brand-name">WebToApp Studio</span>
+            <span class="offline-pill" title="Runs 100% offline with zero servers or tracking">OFFLINE</span>
+          </div>
+          <button id="btn-open-projects" class="project-selector-btn" type="button" aria-label="Switch or manage saved projects">
+            <span id="header-project-name" class="project-selector-name">Pulse Counter</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-header-build" class="btn-build-cta" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+          <span>Build App</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace-frame">
+      <!-- Desktop / Tablet Rail (Hidden on compact mobile) -->
+      <nav class="side-rail" aria-label="Studio sections">
+        <button class="rail-btn active" data-nav="editor" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>Editor</span>
+        </button>
+        <button class="rail-btn" data-nav="config" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Config</span>
+        </button>
+        <button class="rail-btn" data-nav="preview" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span>Preview</span>
+        </button>
+        <button class="rail-btn" data-nav="build" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          <span>Export</span>
+        </button>
+      </nav>
+
+      <main class="workspace-main">
+        <!-- VIEW 1: CODE EDITOR -->
+        <section id="view-editor" class="view-pane active" aria-label="Code Editor">
+          <div class="editor-toolbar">
+            <div class="code-tabs" role="tablist" aria-label="Source files">
+              <button class="code-tab active" data-lang="html" role="tab" aria-selected="true" type="button">
+                <span class="lang-dot lang-html"></span>HTML
+              </button>
+              <button class="code-tab" data-lang="css" role="tab" aria-selected="false" type="button">
+                <span class="lang-dot lang-css"></span>CSS
+              </button>
+              <button class="code-tab" data-lang="js" role="tab" aria-selected="false" type="button">
+                <span class="lang-dot lang-js"></span>JS
+              </button>
+            </div>
+
+            <div class="editor-tool-actions">
+              <label class="icon-btn-pill" for="file-import-input" title="Load HTML, CSS, or JS files from device">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Import</span>
+              </label>
+              <input id="file-import-input" type="file" multiple accept=".html,.htm,.css,.js,text/html,text/css,application/javascript,text/javascript" hidden />
+
+              <button id="btn-templates-modal" class="icon-btn-pill" type="button" title="Load a starter template">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Templates</span>
+              </button>
+
+              <button id="btn-run-preview" class="icon-btn-pill accent" type="button" title="Run in Live Preview">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <span>Run</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="editor-surface">
+            <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+            <textarea
+              id="code-editor-textarea"
+              class="code-textarea"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              aria-label="Source code editor"
+              placeholder="Write or paste your code here..."
+            ></textarea>
+          </div>
+
+          <div class="editor-footer-bar">
+            <div class="snippet-strip" aria-label="Quick code snippets">
+              <button class="snippet-chip" data-insert="&lt;div class=&quot;&quot;&gt;&lt;/div&gt;" type="button">&lt;div&gt;</button>
+              <button class="snippet-chip" data-insert="&lt;button id=&quot;btn&quot;&gt;Tap&lt;/button&gt;" type="button">&lt;button&gt;</button>
+              <button class="snippet-chip" data-insert="console.log('');" type="button">console.log</button>
+              <button class="snippet-chip" data-insert="document.getElementById('')" type="button">getById</button>
+              <button class="snippet-chip" data-insert="addEventListener('click', () =&gt; {\n  \n});" type="button">onClick</button>
+              <button class="snippet-chip" data-insert="{}" type="button">{ }</button>
+            </div>
+            <div class="editor-stats">
+              <span id="editor-save-indicator" class="save-indicator">Saved</span>
+              <span id="editor-char-count">0 lines</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: APP CONFIG & ICON STUDIO -->
+        <section id="view-config" class="view-pane" aria-label="App Configuration">
+          <div class="scroll-pane">
+            <div class="pane-header">
+              <h2>App Configuration</h2>
+              <p>Customize Android identity, adaptive icons, and device permissions.</p>
+            </div>
+
+            <div class="config-grid">
+              <!-- Card 1: App Identity -->
+              <article class="studio-card">
+                <div class="card-title-row">
+                  <h3>App Identity</h3>
+                  <span class="tag-pill">Android Manifest</span>
+                </div>
+
+                <div class="field-group">
+                  <label for="cfg-app-name">App Name</label>
+                  <input id="cfg-app-name" type="text" maxlength="30" placeholder="My Offline App" />
+                  <small class="field-hint">Shown under the home screen icon (max 30 chars).</small>
+                </div>
+
+                <div class="field-group">
+                  <label for="cfg-package-id">Package ID</label>
+                  <div class="input-with-status">
+                    <input id="cfg-package-id" type="text" placeholder="com.example.myapp" autocomplete="off" autocapitalize="off" />
+                    <span id="pkg-validation-badge" class="status-badge valid">Valid</span>
+                  </div>
+                  <small id="pkg-validation-msg" class="field-hint">Reverse-domain format: com.company.appname</small>
+                </div>
+
+                <div class="two-col-fields">
+                  <div class="field-group">
+                    <label for="cfg-version">Version</label>
+                    <input id="cfg-version" type="text" placeholder="1.0.0" />
+                    <small id="version-validation-msg" class="field-hint">Semantic version (e.g. 1.0.0)</small>
+                  </div>
+
+                  <div class="field-group">
+                    <label>Orientation</label>
+                    <div class="segmented-control" role="group" aria-label="App orientation">
+                      <button id="orient-portrait" class="seg-btn active" data-orient="portrait" type="button">Portrait</button>
+                      <button id="orient-landscape" class="seg-btn" data-orient="landscape" type="button">Landscape</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="cfg-theme-color">Status Bar Theme Color</label>
+                  <div class="color-picker-row">
+                    <input id="cfg-theme-color" type="color" value="#06B6D4" aria-label="Choose status bar color" />
+                    <input id="cfg-theme-hex" type="text" value="#06B6D4" maxlength="7" aria-label="Hex color code" />
+                    <div class="color-swatches">
+                      <button class="swatch" data-color="#06B6D4" style="background:#06B6D4" type="button" aria-label="Cyan"></button>
+                      <button class="swatch" data-color="#10B981" style="background:#10B981" type="button" aria-label="Emerald"></button>
+                      <button class="swatch" data-color="#6366F1" style="background:#6366F1" type="button" aria-label="Indigo"></button>
+                      <button class="swatch" data-color="#F59E0B" style="background:#F59E0B" type="button" aria-label="Amber"></button>
+                      <button class="swatch" data-color="#0F172A" style="background:#0F172A" type="button" aria-label="Obsidian"></button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2: Custom App Icon Studio -->
+              <article class="studio-card">
+                <div class="card-title-row">
+                  <h3>Custom App Icon</h3>
+                  <span class="tag-pill success">Auto-Resize Canvas</span>
+                </div>
+
+                <div class="icon-studio-layout">
+                  <div class="icon-preview-stage">
+                    <div class="icon-mask-square">
+                      <img id="icon-preview-img" alt="Custom app icon preview" />
+                    </div>
+                    <span class="field-hint">Square Launcher Preview</span>
+                  </div>
+
+                  <div class="icon-controls-col">
+                    <label class="btn-secondary full-width" for="icon-upload-input">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                      </svg>
+                      <span>Upload Custom Icon</span>
+                    </label>
+                    <input id="icon-upload-input" type="file" accept="image/*" hidden />
+
+                    <button id="btn-generate-default-icon" class="btn-ghost full-width" type="button">
+                      Generate Monogram Icon
+                    </button>
+
+                    <div class="resized-badges-row">
+                      <div class="canvas-thumb-box">
+                        <canvas id="canvas-192" width="192" height="192"></canvas>
+                        <span>192×192 PNG</span>
+                      </div>
+                      <div class="canvas-thumb-box">
+                        <canvas id="canvas-512" width="512" height="512"></canvas>
+                        <span>512×512 PNG</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3: Android Permissions -->
+              <article class="studio-card">
+                <div class="card-title-row">
+                  <h3>Device Permissions</h3>
+                  <span class="tag-pill">Zero Location</span>
+                </div>
+
+                <div class="privacy-notice">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                  </svg>
+                  <div>
+                    <strong>Zero GPS / Location Tracking</strong>
+                    <span>Location permissions and geolocation bridges are strictly excluded from all builds.</span>
+                  </div>
+                </div>
+
+                <div class="permission-list">
+                  <label class="perm-row">
+                    <div class="perm-meta">
+                      <span class="perm-title">Camera</span>
+                      <span class="perm-desc">android.permission.CAMERA</span>
+                    </div>
+                    <input id="perm-camera" type="checkbox" class="toggle-switch" />
+                  </label>
+
+                  <label class="perm-row">
+                    <div class="perm-meta">
+                      <span class="perm-title">Microphone</span>
+                      <span class="perm-desc">android.permission.RECORD_AUDIO</span>
+                    </div>
+                    <input id="perm-microphone" type="checkbox" class="toggle-switch" />
+                  </label>
+
+                  <label class="perm-row">
+                    <div class="perm-meta">
+                      <span class="perm-title">Storage (SAF File Picker)</span>
+                      <span class="perm-desc">Zero-permission Document &amp; Photo Picker</span>
+                    </div>
+                    <input id="perm-storage" type="checkbox" class="toggle-switch" />
+                  </label>
+
+                  <label class="perm-row">
+                    <div class="perm-meta">
+                      <span class="perm-title">Bluetooth</span>
+                      <span class="perm-desc">android.permission.BLUETOOTH_CONNECT</span>
+                    </div>
+                    <input id="perm-bluetooth" type="checkbox" class="toggle-switch" />
+                  </label>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: LIVE MOBILE PREVIEW & CONSOLE -->
+        <section id="view-preview" class="view-pane" aria-label="Live Device Preview">
+          <div class="preview-toolbar">
+            <div class="preview-controls-left">
+              <button id="btn-preview-rotate" class="icon-btn-pill" type="button" title="Toggle Portrait / Landscape">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 2v6h-6"></path>
+                  <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+                  <path d="M3 22v-6h6"></path>
+                  <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+                </svg>
+                <span id="preview-orient-label">Portrait</span>
+              </button>
+
+              <button id="btn-preview-reload" class="icon-btn-pill accent" type="button" title="Reload preview iframe">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span>Reload</span>
+              </button>
+            </div>
+
+            <div class="preview-controls-right">
+              <span id="preview-resolution-pill" class="resolution-pill">360 × 680</span>
+              <button id="btn-toggle-console" class="icon-btn-pill" type="button">
+                <span>Console</span>
+                <span id="console-error-badge" class="console-badge hidden">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-stage-wrapper">
+            <div id="phone-frame" class="phone-frame portrait">
+              <div class="phone-speaker-notch" aria-hidden="true">
+                <span class="notch-camera"></span>
+                <span class="notch-speaker"></span>
+              </div>
+              <div id="phone-status-bar" class="phone-status-bar">
+                <span id="phone-sb-time">12:00</span>
+                <span id="phone-sb-app" class="phone-sb-app">Pulse Counter</span>
+                <span class="phone-sb-icons">5G • 98%</span>
+              </div>
+              <iframe
+                id="preview-iframe"
+                class="preview-iframe"
+                title="Live app preview"
+                sandbox="allow-scripts allow-forms allow-modals allow-same-origin"
+              ></iframe>
+              <div class="phone-gesture-bar" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+
+          <!-- Console Drawer -->
+          <div id="console-panel" class="console-panel">
+            <div class="console-header">
+              <div class="console-filters">
+                <button class="console-filter active" data-level="all" type="button">All</button>
+                <button class="console-filter" data-level="log" type="button">Logs</button>
+                <button class="console-filter" data-level="warn" type="button">Warn</button>
+                <button class="console-filter" data-level="error" type="button">Errors</button>
+              </div>
+              <button id="btn-clear-console" class="btn-text-small" type="button">Clear</button>
+            </div>
+            <div id="console-output" class="console-output" aria-live="polite"></div>
+            <form id="console-eval-form" class="console-eval-form">
+              <span class="eval-prompt">&gt;</span>
+              <input id="console-eval-input" type="text" placeholder="Run JS inside preview (e.g. document.title)" autocomplete="off" />
+              <button type="submit" class="btn-eval-run">Eval</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 4: BUILD & EXPORT HUB -->
+        <section id="view-build" class="view-pane" aria-label="Build and Export">
+          <div class="scroll-pane">
+            <div class="pane-header">
+              <h2>Build &amp; Package</h2>
+              <p>Compile your offline HTML/CSS/JS project into an installable standalone app or native Android WebView bundle.</p>
+            </div>
+
+            <article class="studio-card build-hero-card">
+              <div class="build-summary-header">
+                <div class="build-app-icon-wrap">
+                  <img id="build-summary-icon" alt="App icon" />
+                </div>
+                <div class="build-app-meta">
+                  <h3 id="build-summary-name">Pulse Counter</h3>
+                  <p id="build-summary-pkg">com.example.pulsecounter • v1.0.0</p>
+                  <div id="build-summary-chips" class="chip-row"></div>
+                </div>
+              </div>
+
+              <div id="build-checklist" class="build-checklist"></div>
+
+              <button id="btn-main-build-install" class="btn-primary-large full-width" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                <span>Build &amp; Install App</span>
+              </button>
+            </article>
+
+            <div class="two-col-cards">
+              <article class="studio-card">
+                <div class="card-title-row">
+                  <h3>Instant PWA &amp; Home Screen</h3>
+                  <span class="tag-pill success">Offline Ready</span>
+                </div>
+                <p class="card-copy">
+                  Generates a dynamic <code>manifest.json</code> blob with <code>display: "standalone"</code>, your custom 192/512 PNG icons, and an offline Service Worker—plus native Android home-screen shortcut pinning.
+                </p>
+                <div class="action-stack">
+                  <button id="btn-direct-pwa-install" class="btn-secondary full-width" type="button">
+                    Install Standalone App
+                  </button>
+                  <button id="btn-launch-native-viewer" class="btn-ghost full-width hidden" type="button">
+                    Test Fullscreen on Device
+                  </button>
+                </div>
+                <p id="pwa-status-text" class="status-note">Build your app to prepare the standalone manifest &amp; installer.</p>
+              </article>
+
+              <article class="studio-card">
+                <div class="card-title-row">
+                  <h3>Native APK Bridge &amp; Export</h3>
+                  <span class="tag-pill">Kotlin + ZIP</span>
+                </div>
+                <p class="card-copy">
+                  Download a single-file offline <code>.html</code> app or full <code>.zip</code> bundle, and copy ready-to-compile Kotlin <code>MainActivity.kt</code>, <code>AndroidManifest.xml</code>, and <code>FileProvider</code> APK installer code.
+                </p>
+                <div class="action-stack">
+                  <button id="btn-direct-zip-export" class="btn-secondary full-width" type="button">
+                    Download Project (.ZIP Bundle)
+                  </button>
+                  <button id="btn-direct-html-export" class="btn-ghost full-width" type="button">
+                    Download Single-File (.HTML)
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="bottom-nav-btn active" data-nav="editor" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span>Editor</span>
+      </button>
+      <button class="bottom-nav-btn" data-nav="config" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Config</span>
+      </button>
+      <button class="bottom-nav-btn" data-nav="preview" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        <span>Preview</span>
+      </button>
+      <button class="bottom-nav-btn" data-nav="build" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span>Build</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: PROJECTS MANAGER -->
+  <div id="modal-projects" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="projects-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="projects-modal-title">Offline Projects</h3>
+          <p class="modal-subtitle">Stored locally in IndexedDB — zero cloud sync.</p>
+        </div>
+        <button class="modal-close-btn" data-close-modal="modal-projects" type="button" aria-label="Close projects modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="new-project-bar">
+          <input id="new-project-name" type="text" maxlength="30" placeholder="New app name..." />
+          <select id="new-project-template" aria-label="Starter template">
+            <option value="counter">Pulse Counter</option>
+            <option value="arcade">Neon Tap Game</option>
+            <option value="checklist">Field Checklist</option>
+            <option value="blank">Blank Starter</option>
+          </select>
+          <button id="btn-create-project" class="btn-primary-sm" type="button">Create</button>
+        </div>
+
+        <div id="projects-list" class="projects-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: STARTER TEMPLATES GALLERY -->
+  <div id="modal-templates" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="templates-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="templates-modal-title">Starter Templates</h3>
+          <p class="modal-subtitle">Replace current editor code with an instant offline template.</p>
+        </div>
+        <button class="modal-close-btn" data-close-modal="modal-templates" type="button" aria-label="Close templates modal">&times;</button>
+      </div>
+      <div id="templates-grid" class="modal-body templates-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: BUILD & INSTALL PIPELINE -->
+  <div id="modal-build" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="build-modal-title">
+    <div class="modal-sheet modal-sheet-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="build-modal-title">Build &amp; Install App</h3>
+          <p id="build-modal-subtitle" class="modal-subtitle">Preparing offline package...</p>
+        </div>
+        <button class="modal-close-btn" data-close-modal="modal-build" type="button" aria-label="Close build modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Progress Bar & Pipeline Steps -->
+        <div class="build-progress-section">
+          <div class="progress-track">
+            <div id="build-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="build-steps-list">
+            <div class="build-step" data-step="compiling">
+              <span class="step-indicator">1</span>
+              <span class="step-label">Compiling Assets</span>
+              <span class="step-state">Pending</span>
+            </div>
+            <div class="build-step" data-step="manifest">
+              <span class="step-indicator">2</span>
+              <span class="step-label">Generating Manifest</span>
+              <span class="step-state">Pending</span>
+            </div>
+            <div class="build-step" data-step="packaging">
+              <span class="step-indicator">3</span>
+              <span class="step-label">Packaging App</span>
+              <span class="step-state">Pending</span>
+            </div>
+            <div class="build-step" data-step="ready">
+              <span class="step-indicator">4</span>
+              <span class="step-label">Ready to Install</span>
+              <span class="step-state">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ready Output Panel -->
+        <div id="build-ready-panel" class="build-ready-panel hidden">
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" data-build-mode="pwa" type="button">Instant Install (PWA / Home Screen)</button>
+            <button class="mode-tab" data-build-mode="apk" type="button">Export &amp; Install Native APK</button>
+          </div>
+
+          <!-- Mode A: Instant Install -->
+          <div id="build-mode-pwa" class="build-mode-pane active">
+            <div class="install-preview-card">
+              <img id="modal-install-icon" alt="Built app icon" />
+              <div class="install-preview-info">
+                <h4 id="modal-install-name">App Name</h4>
+                <p id="modal-install-meta">com.example.app • v1.0.0 • Standalone</p>
+                <span class="tag-pill success">Offline Service Worker Ready</span>
+              </div>
+            </div>
+
+            <div class="install-cta-group">
+              <button id="btn-modal-install-pwa" class="btn-emerald-large full-width" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span id="btn-modal-install-label">Install App to Home Screen</span>
+              </button>
+
+              <button id="btn-modal-open-fullscreen" class="btn-secondary full-width hidden" type="button">
+                Launch App Fullscreen Now
+              </button>
+            </div>
+
+            <div id="modal-pwa-feedback" class="feedback-banner">
+              Dynamic <code>manifest.json</code> and offline Service Worker generated.
+            </div>
+          </div>
+
+          <!-- Mode B: Export & Native APK Bridge -->
+          <div id="build-mode-apk" class="build-mode-pane">
+            <div class="export-buttons-grid">
+              <button id="btn-modal-download-zip" class="btn-primary-sm" type="button">Download .ZIP Bundle</button>
+              <button id="btn-modal-download-html" class="btn-secondary" type="button">Download .HTML App</button>
+              <button id="btn-modal-share-zip" class="btn-ghost hidden" type="button">Share Bundle</button>
+            </div>
+
+            <div class="code-export-tabs">
+              <button class="code-export-tab active" data-code-tab="kotlin" type="button">MainActivity.kt</button>
+              <button class="code-export-tab" data-code-tab="manifest" type="button">AndroidManifest.xml</button>
+              <button class="code-export-tab" data-code-tab="installer" type="button">APK Installer Bridge</button>
+              <button class="code-export-tab" data-code-tab="workflow" type="button">GitHub Actions (.yml)</button>
+            </div>
+
+            <div class="export-code-box">
+              <div class="export-code-bar">
+                <span id="export-code-filename">MainActivity.kt</span>
+                <button id="btn-copy-export-code" class="btn-copy-code" type="button">Copy Code</button>
+              </div>
+              <pre id="export-code-pre"><code></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="templates.js"></script>
+  <script src="storage.js"></script>
+  <script src="packager.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

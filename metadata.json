@@ -1,0 +1,6 @@
+{
+  "name": "WebToApp Studio",
+  "description": "Offline mobile-first HTML, CSS, and JavaScript IDE and Android WebToApp packager with live device preview, console, PWA installer, and native Kotlin bridge generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
