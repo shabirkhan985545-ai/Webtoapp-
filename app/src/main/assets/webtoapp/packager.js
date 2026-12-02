@@ -407,6 +407,9 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Setup Android Project
         run: |
           set -e
@@ -414,7 +417,11 @@ jobs:
           mkdir -p android-wrapper/app/src/main/res/values
           mkdir -p android-wrapper/app/src/main/assets
 
-          cp index.html android-wrapper/app/src/main/assets/index.html
+          if [ -f index.html ]; then
+            cp index.html android-wrapper/app/src/main/assets/index.html
+          else
+            echo "<h1>${appName}</h1>" > android-wrapper/app/src/main/assets/index.html
+          fi
 
           cat << 'EOF' > android-wrapper/settings.gradle
           rootProject.name = "${appName.replace(/[^a-zA-Z0-9_-]/g, '') || 'WebToApp'}"
@@ -475,6 +482,7 @@ jobs:
           cat << 'EOF' > android-wrapper/gradle.properties
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
           android.useAndroidX=true
+          android.nonTransitiveRClass=true
           EOF
 
           cat << 'EOF' > android-wrapper/app/src/main/AndroidManifest.xml
@@ -538,12 +546,15 @@ jobs:
           }
           EOF
 
-      - name: Build Debug APK
+      - name: Install Gradle & Build Debug APK
         run: |
           set -e
+          GRADLE_VER="8.6"
+          curl -fsSL "https://services.gradle.org/distributions/gradle-\${GRADLE_VER}-bin.zip" -o gradle.zip
+          unzip -q gradle.zip -d /opt/gradle
+          export PATH="/opt/gradle/gradle-\${GRADLE_VER}/bin:\$PATH"
           cd android-wrapper
-          gradle wrapper --gradle-version 8.6 --distribution-type all
-          ./gradlew assembleDebug --no-daemon
+          gradle assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
